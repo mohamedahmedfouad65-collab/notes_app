@@ -25,12 +25,12 @@ class SimpleBlocObserver implements BlocObserver {
 
   @override
   void onCreate(BlocBase bloc) {
-    print('onCreate: $bloc');
+    debugPrint('onCreate: $bloc');
   }
 
   @override
   void onClose(BlocBase bloc) {
-    // TODO: implement onClose
+    debugPrint('onClose: $bloc'); // TODO: implement onClose
   }
 
   @override
