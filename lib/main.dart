@@ -12,7 +12,7 @@ void main() async {
 
   Bloc.observer = SimpleBlocObserver();
   Hive.registerAdapter(noteModelAdapter());
-  await Hive.openBox<noteModel>(kNotesBox);
+  await Hive.openBox<NoteModel>(kNotesBox);
   runApp(const NotesApp());
 }
 

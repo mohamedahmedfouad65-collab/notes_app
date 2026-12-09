@@ -48,7 +48,7 @@ class _addNoteFormState extends State<addNoteForm> {
                 onTap: () {
                   if (globalKey.currentState!.validate()) {
                     globalKey.currentState!.save();
-                    var notemodel = noteModel(
+                    var notemodel = NoteModel(
                       title: title!,
                       subtitle: subtitle!,
                       date: DateTime.now().toString(),

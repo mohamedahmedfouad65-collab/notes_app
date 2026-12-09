@@ -9,10 +9,10 @@ part 'add_note_cubit_state.dart';
 class AddNoteCubit extends Cubit<AddNoteCubitState> {
   AddNoteCubit() : super(AddNoteCubitInitial());
 
-  addNote(noteModel note) async {
+  addNote(NoteModel note) async {
     emit(AddNoteCubitLoading());
     try {
-      var notesbox = Hive.box<noteModel>(kNotesBox);
+      var notesbox = Hive.box<NoteModel>(kNotesBox);
 
       await notesbox.add(note);
       emit(AddNoteCubitSuccess());
