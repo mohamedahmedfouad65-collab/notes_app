@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:notes_app/models/notes_model.dart';
 import 'package:notes_app/views/edit_note_view.dart';
 
 class notesItem extends StatelessWidget {
-  const notesItem({super.key});
+  final NoteModel note;
+
+  const notesItem({super.key, required this.note});
 
   @override
   Widget build(BuildContext context) {
@@ -21,7 +24,7 @@ class notesItem extends StatelessWidget {
       child: Container(
         padding: EdgeInsets.only(top: 24, bottom: 24, left: 16),
         decoration: BoxDecoration(
-          color: Color(0xffFFCC80),
+          color: Color(note.color),
           borderRadius: BorderRadius.circular(16),
         ),
         child: Column(
@@ -29,14 +32,14 @@ class notesItem extends StatelessWidget {
           children: [
             ListTile(
               title: Text(
-                'Flutter Tips',
+                note.title,
                 style: TextStyle(color: Colors.black, fontSize: 26),
               ),
 
               subtitle: Padding(
                 padding: const EdgeInsets.only(top: 16),
                 child: Text(
-                  'Flutter is a framework for building mobile applications.',
+                  note.subtitle,
                   style: TextStyle(color: Colors.black.withValues(alpha: 0.5)),
                 ),
               ),
@@ -49,7 +52,7 @@ class notesItem extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.only(right: 24, top: 16),
               child: Text(
-                'May,21 ,2022',
+                note.date,
                 style: TextStyle(color: Colors.black.withValues(alpha: 0.5)),
               ),
             ),

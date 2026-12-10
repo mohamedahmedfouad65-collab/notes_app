@@ -20,11 +20,15 @@ class NotesView extends StatelessWidget {
           ),
           backgroundColor: kprimaryColor,
           onPressed: () {
+            final notesCubit = context.read<NotesCubit>();
             showModalBottomSheet(
               isScrollControlled: true,
               context: context,
               builder: (context) {
-                return const AddNoteBottomSheet();
+                return BlocProvider.value(
+                  value: notesCubit,
+                  child: const AddNoteBottomSheet(),
+                );
               },
             );
           },
